@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- Every key is a Settings.Secure value read by SystemUI (AodVisualizerConfig). -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="aod_visualizer_screen"
+    android:title="@string/aod_display_title">
+
+    <PreferenceCategory
+        android:key="aod_brightness_cat"
+        android:title="@string/aod_brightness_cat">
+
+        <SwitchPreference
+            android:key="aod_brightness_custom"
+            android:title="@string/aod_brightness_custom"
+            android:summary="@string/aod_brightness_custom_summary"
+            android:defaultValue="false" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_brightness"
+            android:title="@string/aod_brightness"
+            android:dependency="aod_brightness_custom"
+            android:max="100"
+            settings:min="1"
+            settings:seekBarIncrement="1"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="true"
+            android:defaultValue="20" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aod_extra_cat"
+        android:title="@string/aod_extra_cat">
+
+        <SwitchPreference
+            android:key="aod_notif_pills"
+            android:title="@string/aod_notif_pills"
+            android:summary="@string/aod_notif_pills_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreference
+            android:key="aod_pocket"
+            android:title="@string/aod_pocket"
+            android:summary="@string/aod_pocket_summary"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="night_cat"
+        android:title="@string/night_cat">
+
+        <ListPreference
+            android:key="night_start"
+            android:title="@string/night_start"
+            android:dialogTitle="@string/night_start"
+            android:defaultValue="1380" />
+
+        <ListPreference
+            android:key="night_end"
+            android:title="@string/night_end"
+            android:dialogTitle="@string/night_end"
+            android:defaultValue="420" />
+
+        <SwitchPreference
+            android:key="night_aod_brightness_enabled"
+            android:title="@string/night_aod_dim"
+            android:summary="@string/night_aod_dim_summary"
+            android:defaultValue="false" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="night_aod_brightness"
+            android:title="@string/night_aod_level"
+            android:dependency="night_aod_brightness_enabled"
+            android:max="100"
+            settings:min="1"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="true"
+            android:defaultValue="5" />
+
+        <SwitchPreference
+            android:key="night_dnd"
+            android:title="@string/night_dnd"
+            android:summary="@string/night_dnd_summary"
+            android:defaultValue="false" />
+
+        <SwitchPreference
+            android:key="night_no_visualizer"
+            android:title="@string/night_no_visualizer"
+            android:defaultValue="false" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="radial_menu_cat"
+        android:title="@string/radial_menu_cat">
+
+        <Preference
+            android:key="radial_menu_help"
+            android:summary="@string/radial_menu_help"
+            android:selectable="false" />
+
+        <ListPreference
+            android:key="radial_menu_slot_1"
+            android:title="@string/radial_menu_slot_1"
+            android:dialogTitle="@string/radial_menu_slot_1"
+            android:defaultValue="torch" />
+
+        <ListPreference
+            android:key="radial_menu_slot_2"
+            android:title="@string/radial_menu_slot_2"
+            android:dialogTitle="@string/radial_menu_slot_2"
+            android:defaultValue="camera" />
+
+        <ListPreference
+            android:key="radial_menu_slot_3"
+            android:title="@string/radial_menu_slot_3"
+            android:dialogTitle="@string/radial_menu_slot_3"
+            android:defaultValue="music" />
+
+        <ListPreference
+            android:key="radial_menu_slot_4"
+            android:title="@string/radial_menu_slot_4"
+            android:dialogTitle="@string/radial_menu_slot_4"
+            android:defaultValue="dnd" />
+
+        <ListPreference
+            android:key="radial_menu_slot_5"
+            android:title="@string/radial_menu_slot_5"
+            android:dialogTitle="@string/radial_menu_slot_5"
+            android:defaultValue="messages" />
+
+        <ListPreference
+            android:key="radial_menu_slot_6"
+            android:title="@string/radial_menu_slot_6"
+            android:dialogTitle="@string/radial_menu_slot_6"
+            android:defaultValue="timer" />
+
+        <ListPreference
+            android:key="radial_menu_slot_7"
+            android:title="@string/radial_menu_slot_7"
+            android:dialogTitle="@string/radial_menu_slot_7"
+            android:defaultValue="none" />
+
+        <ListPreference
+            android:key="radial_menu_slot_8"
+            android:title="@string/radial_menu_slot_8"
+            android:dialogTitle="@string/radial_menu_slot_8"
+            android:defaultValue="none" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aod_visualizer_cat_main"
+        android:title="@string/aod_visualizer_cat_main">
+
+        <SwitchPreference
+            android:key="aod_visualizer"
+            android:title="@string/aod_visualizer_enable"
+            android:summary="@string/aod_visualizer_intro"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aod_visualizer_cat_behavior"
+        android:title="@string/aod_visualizer_cat_behavior"
+        android:dependency="aod_visualizer">
+
+        <SwitchPreference
+            android:key="aod_visualizer_only_playing"
+            android:title="@string/aod_visualizer_only_playing"
+            android:summary="@string/aod_visualizer_only_playing_summary"
+            android:defaultValue="true" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_fps"
+            android:title="@string/aod_visualizer_fps"
+            android:summary="@string/aod_visualizer_fps_summary"
+            android:max="60"
+            settings:min="10"
+            settings:seekBarIncrement="5"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="30" />
+
+        <SwitchPreference
+            android:key="aod_visualizer_burn_in"
+            android:title="@string/aod_visualizer_burn_in"
+            android:summary="@string/aod_visualizer_burn_in_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aod_visualizer_cat_shape"
+        android:title="@string/aod_visualizer_cat_shape"
+        android:dependency="aod_visualizer">
+
+        <ListPreference
+            android:key="aod_visualizer_style"
+            android:title="@string/aod_visualizer_style"
+            android:entries="@array/aod_visualizer_style_entries"
+            android:entryValues="@array/aod_visualizer_style_values"
+            settings:useSimpleSummaryProvider="true"
+            android:defaultValue="0" />
+
+        <ListPreference
+            android:key="aod_visualizer_position"
+            android:title="@string/aod_visualizer_position"
+            android:entries="@array/aod_visualizer_position_entries"
+            android:entryValues="@array/aod_visualizer_position_values"
+            settings:useSimpleSummaryProvider="true"
+            android:defaultValue="0" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_bars"
+            android:title="@string/aod_visualizer_bars"
+            android:max="64"
+            settings:min="8"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="32" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_height"
+            android:title="@string/aod_visualizer_height"
+            android:max="60"
+            settings:min="5"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="18" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_margin"
+            android:title="@string/aod_visualizer_margin"
+            android:max="64"
+            settings:min="0"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="0" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_spacing"
+            android:title="@string/aod_visualizer_spacing"
+            android:max="80"
+            settings:min="0"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="35" />
+
+        <SwitchPreference
+            android:key="aod_visualizer_rounded"
+            android:title="@string/aod_visualizer_rounded"
+            android:defaultValue="true" />
+
+        <SwitchPreference
+            android:key="aod_visualizer_center_bass"
+            android:title="@string/aod_visualizer_center_bass"
+            android:summary="@string/aod_visualizer_center_bass_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aod_visualizer_cat_colors"
+        android:title="@string/aod_visualizer_cat_colors"
+        android:dependency="aod_visualizer">
+
+        <ListPreference
+            android:key="aod_visualizer_color_mode"
+            android:title="@string/aod_visualizer_color_mode"
+            android:entries="@array/aod_visualizer_color_mode_entries"
+            android:entryValues="@array/aod_visualizer_color_mode_values"
+            settings:useSimpleSummaryProvider="true"
+            android:defaultValue="0" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_hue"
+            android:title="@string/aod_visualizer_hue"
+            android:max="359"
+            settings:min="0"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="200" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_hue2"
+            android:title="@string/aod_visualizer_hue2"
+            android:max="359"
+            settings:min="0"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="300" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_saturation"
+            android:title="@string/aod_visualizer_saturation"
+            android:max="100"
+            settings:min="0"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="70" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_opacity"
+            android:title="@string/aod_visualizer_opacity"
+            android:summary="@string/aod_visualizer_opacity_summary"
+            android:max="100"
+            settings:min="10"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="70" />
+
+        <SwitchPreference
+            android:key="aod_visualizer_glow"
+            android:title="@string/aod_visualizer_glow"
+            android:defaultValue="false" />
+
+        <SwitchPreference
+            android:key="aod_visualizer_peaks"
+            android:title="@string/aod_visualizer_peaks"
+            android:summary="@string/aod_visualizer_peaks_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="aod_visualizer_cat_sound"
+        android:title="@string/aod_visualizer_cat_sound"
+        android:dependency="aod_visualizer">
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_sensitivity"
+            android:title="@string/aod_visualizer_sensitivity"
+            android:max="400"
+            settings:min="25"
+            settings:seekBarIncrement="5"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="100" />
+
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="aod_visualizer_smoothing"
+            android:title="@string/aod_visualizer_smoothing"
+            android:max="95"
+            settings:min="0"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="false"
+            android:defaultValue="60" />
+
+        <SwitchPreference
+            android:key="aod_visualizer_log_scale"
+            android:title="@string/aod_visualizer_log_scale"
+            android:summary="@string/aod_visualizer_log_scale_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <Preference
+        android:key="aod_visualizer_reset"
+        android:title="@string/aod_visualizer_reset"
+        android:summary="@string/aod_visualizer_reset_summary"
+        android:dependency="aod_visualizer" />
+</PreferenceScreen>

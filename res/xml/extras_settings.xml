@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!-- Every key is a Settings.Secure value read by SystemUI (com.android.systemui.extras.K).
+     Defaults must match the ones used by SystemUI. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="extras_screen"
+    android:title="@string/ex_title">
+
+    <PreferenceCategory
+        android:key="ex_cat_aod"
+        android:title="@string/ex_cat_aod">
+        <SwitchPreference
+            android:key="extra_aod_timeline"
+            android:title="@string/ex_aod_timeline"
+            android:summary="@string/ex_aod_timeline_sum"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="extra_aod_pixel_art"
+            android:title="@string/ex_aod_art"
+            android:summary="@string/ex_aod_art_sum"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="extra_aod_message"
+            android:title="@string/ex_aod_message"
+            android:summary="@string/ex_aod_message_sum"
+            android:defaultValue="true" />
+        <EditTextPreference
+            android:key="extra_aod_message_prefix"
+            android:title="@string/ex_aod_message_prefix"
+            android:dependency="extra_aod_message"
+            android:defaultValue="AOD:" />
+        <SwitchPreference
+            android:key="extra_aod_timer_ring"
+            android:title="@string/ex_aod_timer"
+            android:summary="@string/ex_aod_timer_sum"
+            android:defaultValue="true" />
+        <androidx.preference.SeekBarPreference
+            android:layout="@layout/preference_widget_seekbar_material"
+            android:key="extra_aod_position"
+            android:title="@string/ex_aod_position"
+            android:max="95"
+            settings:min="30"
+            settings:seekBarIncrement="1"
+            settings:showSeekBarValue="true"
+            settings:updatesContinuously="true"
+            android:defaultValue="72" />
+        <SwitchPreference
+            android:key="extra_aod_servers"
+            android:title="@string/ex_aod_servers"
+            android:summary="@string/ex_aod_servers_sum"
+            android:defaultValue="false" />
+        <EditTextPreference
+            android:key="extra_servers_list"
+            android:title="@string/ex_servers_list"
+            android:dependency="extra_aod_servers"
+            android:dialogMessage="@string/ex_servers_list_sum"
+            android:defaultValue="z420=192.168.1.36:22;HA=192.168.1.34:8123" />
+        <SwitchPreference
+            android:key="extra_aod_rooms"
+            android:title="@string/ex_aod_rooms"
+            android:summary="@string/ex_aod_rooms_sum"
+            android:defaultValue="false" />
+        <Preference
+            android:key="extra_room_configure"
+            android:title="@string/ex_room_configure" />
+        <Preference
+            android:key="extra_room_clear"
+            android:title="@string/ex_room_clear" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ex_cat_notifs"
+        android:title="@string/ex_cat_notifs">
+        <SwitchPreference
+            android:key="extra_away_summary"
+            android:title="@string/ex_away"
+            android:summary="@string/ex_away_sum"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="extra_away_hours"
+            android:title="@string/ex_away_hours"
+            android:entries="@array/ex_hours_entries"
+            android:entryValues="@array/ex_hours_values"
+            android:dependency="extra_away_summary"
+            android:defaultValue="1" />
+        <SwitchPreference
+            android:key="extra_home_reminder"
+            android:title="@string/ex_home_reminder"
+            android:summary="@string/ex_home_reminder_sum"
+            android:defaultValue="true" />
+        <Preference
+            android:key="extra_home_ssid_set"
+            android:title="@string/ex_home_ssid" />
+        <SwitchPreference
+            android:key="extra_two_finger_mute"
+            android:title="@string/ex_two_finger"
+            android:summary="@string/ex_two_finger_sum"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="extra_mute_until"
+            android:title="@string/ex_mute_until"
+            android:dependency="extra_two_finger_mute"
+            android:defaultValue="7" />
+        <SwitchPreference
+            android:key="extra_urgent"
+            android:title="@string/ex_urgent"
+            android:summary="@string/ex_urgent_sum"
+            android:defaultValue="false" />
+        <EditTextPreference
+            android:key="extra_urgent_words"
+            android:title="@string/ex_urgent_words"
+            android:dependency="extra_urgent"
+            android:defaultValue="urgent,urgence,appelle-moi,appelle moi,rappelle-moi,rappelle moi,au secours,help,emergency" />
+        <SwitchPreference
+            android:key="extra_auto_dismiss"
+            android:title="@string/ex_auto_dismiss"
+            android:summary="@string/ex_auto_dismiss_sum"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="extra_auto_dismiss_min"
+            android:title="@string/ex_auto_dismiss_min"
+            android:entries="@array/ex_dismiss_entries"
+            android:entryValues="@array/ex_dismiss_values"
+            android:dependency="extra_auto_dismiss"
+            android:defaultValue="10" />
+        <SwitchPreference
+            android:key="extra_copy_notif"
+            android:title="@string/ex_copy"
+            android:summary="@string/ex_copy_sum"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ex_cat_context"
+        android:title="@string/ex_cat_context">
+        <SwitchPreference
+            android:key="extra_meeting"
+            android:title="@string/ex_meeting"
+            android:summary="@string/ex_meeting_sum"
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="extra_alarm_check"
+            android:title="@string/ex_alarm_check"
+            android:summary="@string/ex_alarm_check_sum"
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="extra_alarm_check_min"
+            android:title="@string/ex_alarm_check_min"
+            android:entries="@array/ex_minutes_short_entries"
+            android:entryValues="@array/ex_minutes_short_values"
+            android:dependency="extra_alarm_check"
+            android:defaultValue="3" />
+        <SwitchPreference
+            android:key="extra_ambient_ring"
+            android:title="@string/ex_ambient"
+            android:summary="@string/ex_ambient_sum"
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="extra_app_brightness"
+            android:title="@string/ex_app_brightness"
+            android:summary="@string/ex_app_brightness_sum"
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="extra_resume_headset"
+            android:title="@string/ex_resume"
+            android:summary="@string/ex_resume_sum"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="extra_voice_duck"
+            android:title="@string/ex_voice_duck"
+            android:summary="@string/ex_voice_duck_sum"
+            android:defaultValue="false" />
+        <SwitchPreference
+            android:key="extra_smart_sleep"
+            android:title="@string/ex_smart_sleep"
+            android:summary="@string/ex_smart_sleep_sum"
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="extra_smart_sleep_min"
+            android:title="@string/ex_smart_sleep_min"
+            android:entries="@array/ex_sleep_entries"
+            android:entryValues="@array/ex_sleep_values"
+            android:dependency="extra_smart_sleep"
+            android:defaultValue="10" />
+        <SwitchPreference
+            android:key="extra_battery_forecast"
+            android:title="@string/ex_forecast"
+            android:summary="@string/ex_forecast_sum"
+            android:defaultValue="false" />
+        <Preference
+            android:key="extra_battery_explained"
+            android:title="@string/ex_battery"
+            android:summary="@string/ex_battery_sum"
+            android:fragment="com.android.settings.system.ExtrasBatterySettings" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ex_cat_tools"
+        android:title="@string/ex_cat_tools">
+        <SwitchPreference
+            android:key="extra_clipboard_history"
+            android:title="@string/ex_clip_history"
+            android:summary="@string/ex_clip_history_sum"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="extra_clipboard_expire"
+            android:title="@string/ex_clip_expire"
+            android:entries="@array/ex_expire_entries"
+            android:entryValues="@array/ex_expire_values"
+            android:dependency="extra_clipboard_history"
+            android:defaultValue="60" />
+        <SwitchPreference
+            android:key="extra_clip_alert"
+            android:title="@string/ex_clip_alert"
+            android:summary="@string/ex_clip_alert_sum"
+            android:defaultValue="true" />
+        <SwitchPreference
+            android:key="extra_screenshot_context"
+            android:title="@string/ex_screenshot"
+            android:summary="@string/ex_screenshot_sum"
+            android:defaultValue="true" />
+        <ListPreference
+            android:key="extra_focus_minutes"
+            android:title="@string/ex_focus_min"
+            android:entries="@array/ex_focus_entries"
+            android:entryValues="@array/ex_focus_values"
+            android:defaultValue="25" />
+        <EditTextPreference
+            android:key="extra_pc_url"
+            android:title="@string/ex_pc_url"
+            android:dialogMessage="@string/ex_pc_url_sum"
+            android:defaultValue="" />
+        <SwitchPreference
+            android:key="extra_watch_lock"
+            android:title="@string/ex_watch_lock"
+            android:summary="@string/ex_watch_lock_sum"
+            android:defaultValue="false" />
+        <ListPreference
+            android:key="extra_watch_address"
+            android:title="@string/ex_watch_address"
+            android:dependency="extra_watch_lock"
+            android:defaultValue="" />
+        <SwitchPreference
+            android:key="extra_build_watch"
+            android:title="@string/ex_build_watch"
+            android:summary="@string/ex_build_watch_sum"
+            android:defaultValue="false" />
+        <EditTextPreference
+            android:key="extra_build_url"
+            android:title="@string/ex_build_url"
+            android:dependency="extra_build_watch"
+            android:defaultValue="http://192.168.1.33:10077/api/state" />
+        <Preference
+            android:key="extra_radial_help"
+            android:title="@string/ex_radial_help"
+            android:summary="@string/ex_radial_help_sum" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ex_cat_home"
+        android:title="@string/ex_cat_home">
+        <SwitchPreference
+            android:key="extra_home_menu"
+            android:title="@string/ex_home_menu"
+            android:summary="@string/ex_home_menu_sum"
+            android:defaultValue="false" />
+        <EditTextPreference
+            android:key="extra_ha_url"
+            android:title="@string/ex_ha_url"
+            android:defaultValue="http://192.168.1.34:8123" />
+        <EditTextPreference
+            android:key="extra_ha_token"
+            android:title="@string/ex_ha_token"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_1"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_2"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_3"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_4"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_5"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_6"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_7"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+        <EditTextPreference
+            android:key="extra_home_slot_8"
+            android:dialogMessage="@string/ex_home_slot_sum"
+            android:defaultValue="" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="ex_cat_decoy"
+        android:title="@string/ex_cat_decoy">
+        <SwitchPreference
+            android:key="extra_decoy_pin"
+            android:title="@string/ex_decoy"
+            android:summary="@string/ex_decoy_sum"
+            android:defaultValue="false" />
+        <Preference
+            android:key="extra_decoy_set"
+            android:title="@string/ex_decoy_set" />
+        <Preference
+            android:key="extra_decoy_create"
+            android:title="@string/ex_decoy_create"
+            android:summary="@string/ex_decoy_create_sum" />
+    </PreferenceCategory>
+</PreferenceScreen>

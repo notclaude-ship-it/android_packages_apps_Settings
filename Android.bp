@@ -141,6 +141,8 @@ android_app {
     static_libs: ["Settings-core"],
     uses_libs: ["org.apache.http.legacy"],
     resource_dirs: [],
+    // Keep the resource IDs of the ROM build (bind mounted over the original APK).
+    aaptflags: ["--stable-ids", "packages/apps/Settings/aod_stable_ids.txt"],
     optimize: {
         proguard_flags_files: ["proguard.flags"],
     },

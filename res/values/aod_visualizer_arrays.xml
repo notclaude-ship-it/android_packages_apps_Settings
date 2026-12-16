@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 The LineageOS Project, Apache 2.0 -->
+<resources>
+    <!-- Order matters: the values are the constants of AodVisualizerConfig in SystemUI. -->
+    <string-array name="aod_visualizer_style_entries">
+        <item>@string/aod_visualizer_style_bars</item>
+        <item>@string/aod_visualizer_style_mirror</item>
+        <item>@string/aod_visualizer_style_wave</item>
+        <item>@string/aod_visualizer_style_dots</item>
+        <item>@string/aod_visualizer_style_segments</item>
+        <item>@string/aod_visualizer_style_circle</item>
+    </string-array>
+    <string-array name="aod_visualizer_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="aod_visualizer_position_entries">
+        <item>@string/aod_visualizer_position_bottom</item>
+        <item>@string/aod_visualizer_position_center</item>
+        <item>@string/aod_visualizer_position_top</item>
+    </string-array>
+    <string-array name="aod_visualizer_position_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="aod_visualizer_color_mode_entries">
+        <item>@string/aod_visualizer_color_accent</item>
+        <item>@string/aod_visualizer_color_white</item>
+        <item>@string/aod_visualizer_color_custom</item>
+        <item>@string/aod_visualizer_color_rainbow</item>
+        <item>@string/aod_visualizer_color_cycle</item>
+        <item>@string/aod_visualizer_color_gradient</item>
+        <item>@string/aod_visualizer_color_album</item>
+    </string-array>
+    <string-array name="aod_visualizer_color_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+</resources>

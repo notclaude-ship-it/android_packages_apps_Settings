@@ -62,6 +62,24 @@
         android:fragment="com.android.settings.gestures.GestureSettings"
         settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController"/>
 
+    <!-- AOD audio visualizer (LineageOS addition). -->
+    <Preference
+        android:key="aod_visualizer_settings"
+        android:title="@string/aod_display_title"
+        android:summary="@string/aod_display_summary"
+        android:icon="@drawable/ic_aod_visualizer"
+        android:order="-245"
+        android:fragment="com.android.settings.system.AodVisualizerSettings" />
+
+    <!-- Advanced features (LineageOS addition). -->
+    <Preference
+        android:key="extras_settings"
+        android:title="@string/ex_title"
+        android:summary="@string/ex_summary"
+        android:icon="@drawable/ic_lightbulb_outline_24"
+        android:order="-244"
+        android:fragment="com.android.settings.system.ExtrasSettings" />
+
     <Preference
         android:key="date_time_settings"
         android:title="@string/date_and_time"
